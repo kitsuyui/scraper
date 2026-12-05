@@ -5,4 +5,4 @@ permissions:
   contents: read
 jobs:
   check:
-    uses: kitsuyui/gh-actions-workflows/.github/workflows/spellcheck.yml@255b10f5d341e3292a4ee5ddfab4fc19500b198f # main
+    uses: kitsuyui/gh-actions-workflows/.github/workflows/spellcheck.yml@3874e5c0099564ba480453ac8ee8757bbf9e5b0c # main
