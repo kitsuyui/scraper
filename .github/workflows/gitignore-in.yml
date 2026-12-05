@@ -8,4 +8,4 @@ permissions:
   pull-requests: write
 jobs:
   update-gitignore:
-    uses: kitsuyui/gh-actions-workflows/.github/workflows/gitignore-in.yml@3717c78af3a5e594b7a81b063276e15fac7e08fc
+    uses: kitsuyui/gh-actions-workflows/.github/workflows/gitignore-in.yml@3874e5c0099564ba480453ac8ee8757bbf9e5b0c
