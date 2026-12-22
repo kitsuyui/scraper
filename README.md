@@ -65,6 +65,8 @@ $ scraper < index.html
 
 Table element scraping is also available.
 Obviously it supports colspan/rowspan attributes.
+Use `table-xpath` to select tables with XPath, or `table-css` to select them with a CSS selector
+(for example `{"type": "table-css", "label": "Tables", "query": "table"}`).
 
 ```
 $ cat <<'EOF'> table.html
@@ -213,9 +215,9 @@ $ scraper -h
 scraper: Swiss army knife for web scraping
 
 Usage:
- scraper [-c=<conf>] [-i=<input>]
- scraper validate [-c=<conf>]
- scraper server [-d=<conf-dir>] [-H=<host>] [-p=<port>]
+ scraper [-c <conf>] [-i <input>] [-o <output>]
+ scraper validate [-c <conf>]
+ scraper server [-d <conf-dir>] [-H <host>] [-p <port>]
 
 Options:
  -c=<conf> --config=<conf>            Configuration file [default: scraper-config.json].
@@ -243,20 +245,16 @@ Error statuses are:
 ### For developing
 
 ```
-$ go get -d ./src/...
-$ go build -o build/scraper main.go
+$ go mod download
+$ go build -o build/scraper .
 ```
 
 ### For cross-platform
 
-```
-$ ./bin/build.sh
-```
-
-#### with Docker
+Release binaries are built with [GoReleaser](https://goreleaser.com/) using `.goreleaser.yaml`:
 
 ```console
-$ docker run --rm -v "$(pwd)":/root -w /root tcnksm/gox sh -c "./bin/build.sh"
+$ goreleaser build --snapshot --clean
 ```
 
 ## Development
